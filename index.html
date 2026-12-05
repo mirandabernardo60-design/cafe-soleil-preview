@@ -535,6 +535,11 @@ footer .slogo{font-size:1.5rem;color:var(--cream)}
 a,button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .hero :focus-visible,.reviews :focus-visible,.lb :focus-visible{outline-color:var(--cream)}
+
+/* espaço no fim para o texto do rodapé sair da zona do desfoque */
+footer{padding-bottom:calc(200px + 1.5rem)}
+@media (max-width:680px){footer{padding-bottom:calc(160px + 1.5rem)}}
+@media (max-width:899px){body{padding-bottom:0}}
 </style>
 </head>
 <body>
