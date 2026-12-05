@@ -434,6 +434,19 @@ footer .slogo{font-size:1.5rem;color:var(--cream)}
 .facts3 span{color:var(--ink);font-weight:500;font-size:1.12rem;line-height:1.45;display:block}
 .bigtel{display:inline-block;margin-top:1.25rem;font:400 clamp(2rem,5vw,3.4rem)/1 var(--cap);letter-spacing:.04em;text-decoration:none;color:var(--blue)}
 .plate-quote{font-style:normal}
+
+/* ---------- hierarquia da ementa ---------- */
+.menu-list{max-width:42rem}
+.menu-list .dish{padding:1.15rem 0;gap:.2rem 2rem;border-color:rgba(142,84,38,.16)}
+.menu-list .dish:first-child,.menu-list h5+.dish{border-top:0}
+.menu-list .dish h4{font:700 1.38rem/1.25 var(--serif);text-transform:none;letter-spacing:0;color:var(--ink)}
+.menu-list .dish .pr{font:700 1.32rem/1.25 var(--serif);letter-spacing:0;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.menu-list .dish p{font:400 1.08rem/1.5 var(--serif);font-style:normal;color:#6B625A;opacity:1;margin-top:.1rem;font-weight:500}
+.menu-list h5{display:flex;align-items:center;gap:1.1rem;font:500 .8rem/1 var(--cap);letter-spacing:.2em;color:var(--blue);margin:3.5rem 0 .75rem;opacity:1}
+.menu-list h5::before,.menu-list h5::after{content:"";flex:1;height:1px;background:rgba(142,84,38,.35)}
+.menu-list h5:first-child{margin-top:0}
+.menu-list .dish:last-child{border-bottom:0}
+@media (max-width:600px){.menu-list .dish h4,.menu-list .dish .pr{font-size:1.22rem}}
 </style>
 </head>
 <body>
