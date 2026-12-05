@@ -456,7 +456,8 @@ footer .slogo{font-size:1.5rem;color:var(--cream)}
 .lb.open{visibility:visible;pointer-events:auto}
 .lb-bg{position:absolute;inset:0;background:rgba(31,28,25,.45);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);opacity:0;transition:opacity .45s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease}
 .lb.open .lb-bg{opacity:1;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.lb-img{position:fixed;left:0;top:0;max-width:none;border-radius:2px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform-origin:0 0;will-change:transform;cursor:zoom-out;object-fit:cover}
+.lb-img{position:fixed;inset:0;margin:auto;width:auto;height:auto;max-width:min(82vw,1400px);max-height:78vh;border-radius:2px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform-origin:0 0;cursor:zoom-out;object-fit:contain}
+@media (max-width:600px){.lb-img{max-width:92vw;max-height:70vh}}
 .lb-cap{position:fixed;left:0;right:0;bottom:1.75rem;text-align:center;color:var(--cream);font:400 1.1rem/1.4 var(--serif);font-style:italic;opacity:0;transition:opacity .35s .2s}
 .lb.open .lb-cap{opacity:.9}
 .lb button{position:fixed;width:3rem;height:3rem;border-radius:50%;border:1px solid rgba(239,231,216,.4);background:rgba(31,28,25,.35);color:var(--cream);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s .15s,background .2s}
@@ -858,32 +859,47 @@ footer .slogo{font-size:1.5rem;color:var(--cream)}
 (()=>{
   const figs=[...document.querySelectorAll('#gallery .gal figure')],lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.2,.8,.2,1)';
-  let idx=-1,anim=null,last=null;
-  const target=src=>{const n=src.querySelector('img');const r=n.naturalWidth/n.naturalHeight||1.5;const mw=innerWidth*(innerWidth<600?.92:.82),mh=innerHeight*.78;let w=mw,h=w/r;if(h>mh){h=mh;w=h*r}return{x:(innerWidth-w)/2,y:(innerHeight-h)/2,w,h}};
-  const place=(r)=>{im.style.width=r.w+'px';im.style.height=r.h+'px';im.style.transform=`translate(${r.x}px,${r.y}px)`};
-  const fly=(from,to,dur)=>{place(to);if(reduce)return Promise.resolve();
-    const sx=from.w/to.w,sy=from.h/to.h;
-    anim=im.animate([{transform:`translate(${from.x}px,${from.y}px) scale(${sx},${sy})`},{transform:`translate(${to.x}px,${to.y}px)`}],{duration:dur,easing:E});
-    return anim.finished.catch(()=>{})};
-  const rectOf=f=>{const r=f.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height}};
-  const open=i=>{idx=i;last=document.activeElement;const f=figs[i],n=f.querySelector('img');
-    im.src=n.currentSrc||n.src;im.alt=n.alt;cap.textContent=n.alt;
-    lb.classList.add('open');document.documentElement.style.overflow='hidden';
-    f.style.visibility='hidden';fly(rectOf(f),target(f),560);lb.querySelector('.x').focus({preventScroll:true})};
-  const close=()=>{if(idx<0)return;const f=figs[idx];lb.classList.remove('open');
-    const from=target(f),to=rectOf(f);anim&&anim.cancel();
-    const done=()=>{f.style.visibility='';im.removeAttribute('src');document.documentElement.style.overflow='';idx=-1;last&&last.focus({preventScroll:true})};
-    if(reduce){done();return}
-    place(to);const sx=to.w/from.w,sy=to.h/from.h;im.style.width=from.w+'px';im.style.height=from.h+'px';
-    im.animate([{transform:`translate(${from.x}px,${from.y}px)`},{transform:`translate(${to.x}px,${to.y}px) scale(${sx},${sy})`}],{duration:420,easing:E,fill:'forwards'}).finished.then(a=>{done()}).catch(done)};
-  const go=d=>{if(idx<0)return;figs[idx].style.visibility='';const i=(idx+d+figs.length)%figs.length;idx=i;const f=figs[i],n=f.querySelector('img');
-    im.animate([{opacity:1},{opacity:0}],{duration:160}).finished.then(()=>{im.src=n.currentSrc||n.src;im.alt=n.alt;cap.textContent=n.alt;f.style.visibility='hidden';place(target(f));im.animate([{opacity:0,transform:im.style.transform+' scale(.97)'},{opacity:1,transform:im.style.transform}],{duration:320,easing:E})})};
+  let idx=-1,last=null,busy=false;
+  // animação FLIP: o CSS decide a posição final; aqui só se anima a partir da foto da galeria
+  const flip=(fromR,toR,reverse,dur)=>{
+    if(reduce)return Promise.resolve();
+    const t=`translate(${fromR.left-toR.left}px,${fromR.top-toR.top}px) scale(${fromR.width/toR.width},${fromR.height/toR.height})`;
+    const kf=reverse?[{transform:'none'},{transform:t}]:[{transform:t},{transform:'none'}];
+    return im.animate(kf,{duration:dur,easing:E,fill:reverse?'forwards':'none'}).finished.catch(()=>{});
+  };
+  const load=n=>new Promise(r=>{im.onload=()=>r();im.onerror=()=>r();im.src=n.currentSrc||n.src;im.alt=n.alt;cap.textContent=n.alt;if(im.complete&&im.naturalWidth)r()});
+  const open=async i=>{
+    if(busy)return;busy=true;idx=i;last=document.activeElement;
+    const f=figs[i],n=f.querySelector('img');
+    await load(n);
+    lb.classList.add('open');f.style.visibility='hidden';
+    const toR=im.getBoundingClientRect(),fromR=f.getBoundingClientRect();
+    lb.querySelector('.x').focus({preventScroll:true});
+    await flip(fromR,toR,false,560);busy=false;
+  };
+  const close=async()=>{
+    if(idx<0||busy)return;busy=true;const f=figs[idx];
+    lb.classList.remove('open');
+    await flip(f.getBoundingClientRect(),im.getBoundingClientRect(),true,420);
+    im.getAnimations().forEach(a=>a.cancel());
+    f.style.visibility='';im.removeAttribute('src');idx=-1;busy=false;
+    last&&last.focus({preventScroll:true});
+  };
+  const go=async d=>{
+    if(idx<0||busy)return;busy=true;
+    figs[idx].style.visibility='';idx=(idx+d+figs.length)%figs.length;const f=figs[idx];
+    if(!reduce)await im.animate([{opacity:1},{opacity:0}],{duration:150}).finished.catch(()=>{});
+    await load(f.querySelector('img'));f.style.visibility='hidden';
+    if(!reduce)await im.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:300,easing:E}).finished.catch(()=>{});
+    busy=false;
+  };
   figs.forEach((f,i)=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open photo: '+(f.querySelector('img').alt||''));
     f.addEventListener('click',()=>open(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
   lb.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
   lb.querySelector('.pv').onclick=e=>{e.stopPropagation();go(-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();go(1)};
   addEventListener('keydown',e=>{if(idx<0)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-  addEventListener('resize',()=>{if(idx>=0)place(target(figs[idx]))});
+  lb.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+  lb.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 })();
 </script>
 </body></html>
