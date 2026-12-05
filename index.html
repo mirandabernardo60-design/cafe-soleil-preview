@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Soleil · Wareham, MA</title>
+<meta name="description" content="Café Soleil, 241 Main Street, Wareham MA. American, French and Italian comfort food with Swan River views. Call-ahead seating, Wednesday to Saturday.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/sun.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#8E5426; --blue-d:#6E3F1B; --cream:#EFE7D8; --paper:#F8F4EC; --line:rgba(142,84,38,.25); --ink:#26221F;
+  --cap:"Cinzel",Georgia,serif; --serif:"Cormorant Garamond",Georgia,serif; --logo:"Montserrat",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--paper);color:var(--blue);font:400 1.2rem/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:4.5rem}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:var(--paper);padding:.5rem 1rem}
+
+.cap{font-family:var(--cap);font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.2}
+h2.cap{font-size:clamp(1.55rem,3.4vw,2.6rem)}
+.kicker{font:400 .78rem/1 var(--cap);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.5rem}
+.center{text-align:center}
+.prose{max-width:41rem;margin:2rem auto 0}
+.prose p+p{margin-top:1rem}
+.prose b{font-weight:600}
+.link-btn{display:inline-flex;align-items:center;gap:.9rem;margin-top:2.25rem;border:1px solid var(--blue);padding:.5rem .6rem .5rem 1rem;font:400 .74rem/1 var(--cap);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
+.link-btn::after{content:"";width:1.6rem;height:1px;background:currentColor;box-shadow:0 0 0 0;position:relative}
+.link-btn:hover{background:var(--blue);color:var(--paper)}
+.logo{font-family:var(--logo);line-height:1;white-space:nowrap;letter-spacing:.01em;text-decoration:none}
+.logo b{font-weight:700}.logo span{font-weight:300}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:4.25rem;padding:0 1.5rem;color:var(--cream);transition:background .35s,color .35s,box-shadow .35s}
+header.solid{background:rgba(243,242,234,.96);color:var(--blue);box-shadow:0 1px 0 var(--line)}
+header .logo{font-size:1.15rem;opacity:0;transition:opacity .35s}
+header.solid .logo{opacity:1}
+.burger{justify-self:start;background:none;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;gap:.8rem;font:400 .72rem/1 var(--cap);letter-spacing:.16em;text-transform:uppercase;padding:.75rem 0}
+.burger i{display:grid;gap:5px;width:22px}.burger i::before,.burger i::after,.burger i span{content:"";display:block;height:1px;background:currentColor}
+.tel-ic{justify-self:end;display:flex;align-items:center;gap:.6rem;font:400 .72rem/1 var(--cap);letter-spacing:.16em;text-decoration:none}
+.tel-ic svg{width:18px;height:18px}
+@media (max-width:600px){.burger .t,.tel-ic .t{display:none}}
+
+/* menu em ecrã inteiro */
+#nav-list{position:fixed;inset:0;z-index:60;background:#1F1C19;color:var(--cream);display:none;flex-direction:column;align-items:center;justify-content:center;gap:.3rem}
+#nav-list.open{display:flex}
+#nav-list a{font:400 clamp(1.8rem,5vw,3rem)/1.3 var(--cap);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;opacity:.9}
+#nav-list a:hover{opacity:1;font-style:italic}
+#nav-list .close{position:absolute;top:1.2rem;left:1.5rem;background:none;border:0;color:inherit;font:400 .72rem var(--cap);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:.5rem 0}
+#nav-list .meta{margin-top:2.5rem;font:400 1.05rem var(--serif);opacity:.75;text-align:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;background:#1F1C19;color:var(--cream);display:grid;place-items:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(img/sala-2.jpg) center/cover;opacity:.42;transform:scale(1.03)}
+.hero-in{position:relative;text-align:center;padding:0 1.5rem}
+.hero .logo{font-size:clamp(2.1rem,7.2vw,5.4rem);display:block}
+.hero .tagline{margin-top:1.75rem;font:400 clamp(1.25rem,2.3vw,1.6rem)/1.4 var(--serif);font-style:italic;opacity:.9}
+.hero .place{margin-top:1rem;font:400 .74rem/1 var(--cap);letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.scroll{position:absolute;bottom:6.5rem;left:50%;width:1px;height:3.5rem;background:linear-gradient(var(--cream),transparent);opacity:.6}
+
+section{position:relative}
+.pad{padding:clamp(5.5rem,11vw,9.5rem) 0}
+
+/* ---------- foto sobre nome gigante ---------- */
+.giant{position:relative;padding:2rem 0 clamp(4rem,8vw,7rem);overflow:hidden}
+.giant .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:300 clamp(5rem,19vw,17rem)/1 var(--logo);letter-spacing:.06em;color:var(--blue);opacity:.13;white-space:nowrap;pointer-events:none}
+.giant figure{position:relative;width:min(84vw,560px);margin:0 auto;aspect-ratio:4/5;overflow:hidden}
+.giant figure img{width:100%;height:100%;object-fit:cover}
+.giant figcaption{position:relative;text-align:center;margin-top:1.25rem;font-size:1rem;font-style:italic;opacity:.8}
+
+/* ---------- pratos ---------- */
+.trio{display:grid;gap:2.5rem;margin-top:4rem}
+@media (min-width:860px){.trio{grid-template-columns:repeat(3,1fr);gap:2rem;align-items:start}.trio article:nth-child(2){margin-top:5rem}}
+.trio figure{aspect-ratio:3/4;overflow:hidden}
+.trio img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.trio article:hover img{transform:scale(1.03)}
+.trio h3{margin-top:1.4rem;font-size:1.15rem}
+.trio p{font-size:1.08rem;margin-top:.4rem;opacity:.85}
+
+/* ---------- citação ---------- */
+.quote{background:var(--cream)}
+.quote blockquote{max-width:46rem;margin:0 auto;font:400 clamp(1.6rem,3.4vw,2.5rem)/1.3 var(--serif);font-style:italic}
+.quote cite{display:block;margin-top:1.75rem;font:400 .76rem/1 var(--cap);letter-spacing:.18em;font-style:normal;text-transform:uppercase}
+
+/* ---------- ementa ---------- */
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.75rem;margin:3rem 0 3.5rem}
+.cats button{background:none;border:0;border-bottom:1px solid transparent;color:var(--blue);font:400 .76rem/1 var(--cap);letter-spacing:.16em;text-transform:uppercase;padding:.6rem 0;cursor:pointer;opacity:.6}
+.cats button[aria-selected="true"],.cats button:hover{opacity:1;border-color:var(--blue)}
+.menu-list{max-width:40rem;margin:0 auto;text-align:center}
+.dish{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.dish:first-child{border-top:1px solid var(--line)}
+.dish h4{font:400 1.05rem/1.3 var(--cap);letter-spacing:.05em;text-transform:uppercase}
+.dish p{font-size:1.1rem;font-style:italic;opacity:.85;margin-top:.25rem}
+.dish .pr{display:block;font:400 .66rem/1 var(--cap);letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-top:.65rem}
+.tag{font:400 .6rem/1 var(--cap);letter-spacing:.14em;border:1px solid currentColor;padding:.25rem .45rem;margin-left:.5rem;vertical-align:.2em;opacity:.75}
+.menu-foot{max-width:36rem;margin:2.5rem auto 0;font-size:1.08rem;opacity:.85}
+
+/* ---------- galeria ---------- */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media (min-width:860px){.gal{grid-template-columns:repeat(4,1fr);gap:1rem}.gal .tall{grid-row:span 2}.gal .wide{grid-column:span 2}}
+.gal figure{overflow:hidden;aspect-ratio:1}
+.gal .tall{aspect-ratio:auto}.gal .wide{aspect-ratio:2/1}
+.gal img{width:100%;height:100%;object-fit:cover}
+@media (max-width:859px){.gal .wide{grid-column:span 2;aspect-ratio:2/1}}
+
+/* ---------- reservas ---------- */
+.reservas{background:var(--cream)}
+form{display:grid;gap:1.6rem;max-width:44rem;margin:3.5rem auto 0;text-align:left}
+.g3,.g2{display:grid;gap:1.6rem}
+@media (min-width:640px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+label{display:block;font:400 .7rem/1 var(--cap);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}
+.opt{text-transform:none;letter-spacing:0;font-family:var(--serif);font-style:italic;font-size:.95rem}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--blue);color:var(--blue);font:400 1.15rem var(--serif);padding:.45rem 0;min-height:2.6rem;border-radius:0;appearance:none;-webkit-appearance:none}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238E5426'/%3E%3C/svg%3E") right .2rem center no-repeat}
+textarea{min-height:5rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-width:2px}
+::placeholder{color:var(--blue);opacity:.45;font-style:italic}
+[aria-invalid="true"]{border-bottom-color:#9A3B32}
+.err{color:#9A3B32;font-size:.95rem;margin-top:.3rem;font-style:italic}
+.check{display:flex;gap:.75rem;align-items:flex-start;font:400 1.02rem/1.45 var(--serif);text-transform:none;letter-spacing:0}
+.check input{width:1rem;min-height:1rem;margin-top:.3rem;appearance:auto;-webkit-appearance:auto;accent-color:var(--blue)}
+.notice{border:1px solid var(--blue);padding:1rem 1.25rem;font-style:italic;font-size:1.05rem}
+.submit{justify-self:center;background:var(--blue);color:var(--paper);border:1px solid var(--blue);font:400 .76rem/1 var(--cap);letter-spacing:.18em;text-transform:uppercase;padding:1.1rem 2.75rem;cursor:pointer;transition:background .3s,color .3s}
+.submit:hover{background:transparent;color:var(--blue)}
+.result{max-width:36rem;margin:3rem auto 0;border:1px solid var(--blue);padding:2.5rem;text-align:center}
+.result h3{font:400 1.6rem var(--cap);text-transform:uppercase;margin-bottom:1rem}
+.result .hint{margin-top:1rem;font-style:italic;opacity:.7;font-size:1rem}
+.or-call{margin-top:2.5rem;font-style:italic}
+.or-call a{font:400 1.5rem var(--cap);font-style:normal;text-decoration:none;display:block;margin-top:.25rem}
+
+/* ---------- contactos ---------- */
+.c-grid{display:grid;gap:3rem;text-align:center;margin-top:3.5rem}
+@media (min-width:860px){.c-grid{grid-template-columns:repeat(3,1fr)}}
+.c-grid h3{font-size:.95rem;margin-bottom:1rem}
+address{font-style:normal}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.15rem 1.25rem;text-align:left;font-size:1.08rem}
+.hours dt{font-weight:600}
+.c-grid a{text-decoration:none;display:block}
+.c-grid a:hover{text-decoration:underline}
+
+footer{background:#1F1C19;color:var(--cream);padding:4.5rem 0 3rem;text-align:center}
+footer .logo{font-size:clamp(1.6rem,4vw,2.4rem)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 2rem;margin:2rem 0;font:400 .7rem/1 var(--cap);letter-spacing:.16em;text-transform:uppercase}
+footer nav a{text-decoration:none}
+footer .fine{font-size:1rem;opacity:.8}
+footer .preview{font-size:.9rem;font-style:italic;opacity:.6;margin-top:1rem}
+
+/* ---------- barra fixa ---------- */
+.dock{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:45;display:flex;gap:.4rem;box-shadow:0 10px 30px rgba(31,42,48,.18)}
+.dock a{display:flex;align-items:center;justify-content:center;height:3rem;min-width:8.5rem;padding:0 1.25rem;font:400 .72rem/1 var(--cap);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.dock .a1{background:var(--blue);color:var(--cream)}
+.dock .a2{background:var(--cream);color:var(--blue)}
+.dock .a3{background:var(--blue-d);color:var(--cream);min-width:3rem;padding:0}
+.dock svg{width:17px;height:17px}
+@media (max-width:420px){.dock{left:.75rem;right:.75rem;transform:none}.dock a{flex:1;min-width:0}.dock .a3{flex:0 0 3rem}}
+
+/* leitura do texto corrido */
+.prose{max-width:34rem;text-align:left;color:var(--ink);font-weight:500;font-size:1.3rem;line-height:1.7}
+.prose b{font-weight:700;color:var(--blue)}
+.trio p,.dish p,.menu-foot,address,.hours,.c-grid a,.check,.or-call,.notice{color:var(--ink);font-weight:500}
+.dish p{font-style:normal;opacity:1;font-size:1.15rem}
+.menu-foot{opacity:1}
+.trio p{opacity:1;font-size:1.15rem}
+input,select,textarea{color:var(--ink);font-weight:500}
+@media (max-width:600px){.prose{font-size:1.22rem}}
+/* ---------- navegação em gaveta (desktop) ---------- */
+.tnav{position:fixed;inset:0 0 auto;z-index:46;display:none;align-items:center;height:4.25rem;padding:0 2.5rem;color:var(--cream);transition:background .4s,color .4s}
+.tnav.solid{background:rgba(31,28,25,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tnav.drawer-open{background:transparent}
+.tnav .tlogo{font:300 1rem/1 var(--logo);text-decoration:none;white-space:nowrap;margin-right:3rem}
+.tnav .tlogo b{font-weight:700}
+.tnav .items{display:flex;gap:.25rem}
+.tnav .it{background:none;border:0;color:inherit;font:500 .8rem/1 var(--logo);padding:.75rem .9rem;cursor:pointer;text-decoration:none;opacity:.7;transition:opacity .2s;white-space:nowrap}
+.tnav .it:hover,.tnav .it[aria-expanded="true"]{opacity:1}
+.tnav .cta{margin-left:auto;background:var(--cream);color:var(--blue);font:600 .76rem/1 var(--logo);padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+@media (min-width:900px){.tnav{display:flex}header{display:none}}
+
+.drawer{position:fixed;inset:0 0 auto;z-index:45;height:0;overflow:hidden;background:rgba(31,28,25,.82);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);color:var(--cream);transition:height .55s cubic-bezier(.22,.9,.24,1);box-shadow:0 30px 60px rgba(15,24,30,0)}
+.drawer.open{box-shadow:0 30px 60px rgba(15,24,30,.25)}
+.drawer .dpane{position:absolute;top:4.25rem;left:0;right:0;display:none;gap:4.5rem;padding:1.75rem 2.5rem 2.5rem;padding-left:var(--dx,2.5rem)}
+.drawer .dpane.on{display:flex}
+.drawer h6{font:500 .66rem/1 var(--logo);letter-spacing:.06em;opacity:.5;margin-bottom:1rem;font-weight:500}
+.drawer ul{list-style:none}
+.drawer .big a{display:block;font:400 1.7rem/1.35 var(--serif);text-decoration:none;opacity:.88;transition:opacity .2s,transform .3s}
+.drawer .big a:hover{opacity:1;transform:translateX(4px)}
+.drawer .small a,.drawer .small p{display:block;font:400 .82rem/1.9 var(--logo);text-decoration:none;opacity:.8}
+.drawer .small a:hover{opacity:1;text-decoration:underline}
+.drawer li,.drawer h6,.drawer .small p{opacity:0;transform:translateY(-6px)}
+.drawer .dpane.on li,.drawer .dpane.on h6,.drawer .dpane.on .small p{animation:dIn .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0) * 45ms + 120ms)}
+.drawer .dpane.on h6{opacity:0}
+@keyframes dIn{to{opacity:1;transform:none}}
+.drawer .dpane.on h6{animation-name:dInH}
+@keyframes dInH{to{opacity:.5;transform:none}}
+.drawer .peek{margin-left:auto;width:16rem;aspect-ratio:4/3;border-radius:.4rem;overflow:hidden;opacity:0;animation:dIn .6s .25s forwards}
+.drawer .peek img{width:100%;height:100%;object-fit:cover}
+.shade{position:fixed;inset:0;z-index:44;background:rgba(20,30,36,.25);opacity:0;pointer-events:none;transition:opacity .4s}
+.shade.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}.drawer li,.drawer h6,.drawer .small p,.drawer .peek{animation:none!important;opacity:1;transform:none}}
+
+/* ---------- opiniões (carrossel linha a linha) ---------- */
+.reviews{background:#1F1C19;color:var(--cream);overflow:hidden}
+.rv{display:grid;gap:2rem;border-top:1px solid rgba(232,230,215,.16);position:relative;padding-top:2.5rem}
+.rv .bar{position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--cream)}
+.rv .bar.run{animation:rvbar var(--dur,7s) linear forwards}
+@keyframes rvbar{to{width:100%}}
+@media (min-width:860px){.rv{grid-template-columns:14rem 1fr}}
+.rv .ctrl{display:flex;gap:.5rem;align-items:flex-start}
+.rv .ctrl button{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid rgba(232,230,215,.3);background:none;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.rv .ctrl button:hover{background:rgba(232,230,215,.1);border-color:var(--cream)}
+.rv .ctrl svg{width:14px;height:14px}
+.rv .count{font:400 .72rem/2.5rem var(--cap);letter-spacing:.14em;margin-left:.75rem;opacity:.6}
+.rv .stage{min-height:17rem}
+.rv q{display:block;quotes:none;font:400 clamp(1.7rem,3.4vw,2.6rem)/1.22 var(--serif);max-width:44rem}
+.rv .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.rv .ln>span{display:inline-block;white-space:nowrap;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--l) * 70ms)}
+.rv .in .ln>span{transform:none}
+.rv .out .ln>span{transform:translateY(-105%);transition-duration:.45s;transition-timing-function:cubic-bezier(.6,0,.8,.4);transition-delay:calc(var(--l) * 40ms)}
+.rv .who{display:flex;align-items:center;gap:.8rem;margin-top:1.75rem;opacity:0;transform:translateY(8px);transition:opacity .5s .35s,transform .5s .35s}
+.rv .in .who{opacity:1;transform:none}
+.rv .out .who{opacity:0;transition-delay:0s;transition-duration:.25s}
+.rv .av{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:500 .8rem var(--logo)}
+.rv .who b{display:block;font:600 .82rem/1.3 var(--logo)}
+.rv .who small{display:block;font:400 .76rem/1.3 var(--logo);opacity:.6}
+.rv-src{margin-top:2.5rem;font:400 .95rem var(--serif);font-style:italic;opacity:.6}
+.rv-src a{color:inherit}
+@media (prefers-reduced-motion:reduce){.rv .ln>span,.rv .who{transition:none!important}.rv .bar.run{animation:none}}
+
+/* ---------- progressive blur ---------- */
+.progressive-blur {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  left: 0;
+  height: 200px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.progressive-blur.top-blur {
+  --blur-direction: to bottom;
+  top: -32px;
+}
+
+.progressive-blur.bottom-blur {
+  --blur-direction: to top;
+  bottom: -32px;
+}
+
+.progressive-blur .layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.progressive-blur .blur-1 {
+  z-index: 1;
+  -webkit-backdrop-filter: blur(0.078125px);
+  backdrop-filter: blur(0.078125px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 87.5%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 87.5%,
+    #000 100%
+  );
+}
+
+.progressive-blur .blur-2 {
+  z-index: 2;
+  -webkit-backdrop-filter: blur(0.15625px);
+  backdrop-filter: blur(0.15625px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 75%,
+    #000 87.5% 100%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 75%,
+    #000 87.5% 100%
+  );
+}
+
+.progressive-blur .blur-3 {
+  z-index: 3;
+  -webkit-backdrop-filter: blur(0.3125px);
+  backdrop-filter: blur(0.3125px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 62.5%,
+    #000 75% 87.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 62.5%,
+    #000 75% 87.5%,
+    transparent 100%
+  );
+}
+
+.progressive-blur .blur-4 {
+  z-index: 4;
+  -webkit-backdrop-filter: blur(0.625px);
+  backdrop-filter: blur(0.625px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 50%,
+    #000 62.5% 75%,
+    transparent 87.5%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 50%,
+    #000 62.5% 75%,
+    transparent 87.5%
+  );
+}
+
+.progressive-blur .blur-5 {
+  z-index: 5;
+  -webkit-backdrop-filter: blur(1.25px);
+  backdrop-filter: blur(1.25px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 37.5%,
+    #000 50% 62.5%,
+    transparent 75%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 37.5%,
+    #000 50% 62.5%,
+    transparent 75%
+  );
+}
+
+.progressive-blur .blur-6 {
+  z-index: 6;
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 25%,
+    #000 37.5% 50%,
+    transparent 62.5%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 25%,
+    #000 37.5% 50%,
+    transparent 62.5%
+  );
+}
+
+.progressive-blur .blur-7 {
+  z-index: 7;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 12.5%,
+    #000 25% 37.5%,
+    transparent 50%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 12.5%,
+    #000 25% 37.5%,
+    transparent 50%
+  );
+}
+
+.progressive-blur .blur-8 {
+  z-index: 8;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 0%,
+    #000 12.5% 25%,
+    transparent 37.5%
+  );
+  mask-image: linear-gradient(
+    var(--blur-direction),
+    transparent 0%,
+    #000 12.5% 25%,
+    transparent 37.5%
+  );
+}
+
+@media (max-width: 680px) {
+  .progressive-blur {
+    height: 160px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- Café Soleil ---------- */
+.slogo{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;white-space:nowrap;line-height:1}
+.slogo img{width:1.7em;height:1.7em;object-fit:contain}
+.slogo span{font:400 1.45em/1 "Pinyon Script",cursive;padding-top:.15em}
+.hero .slogo{font-size:clamp(2rem,6vw,4.2rem);flex-direction:column;gap:.5rem}
+.hero .slogo img{width:1.5em;height:1.5em;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.hero .slogo span{font-size:1.55em}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(31,28,25,.45),rgba(31,28,25,.2) 45%,rgba(31,28,25,.7));pointer-events:none}
+.hero-in{z-index:2}
+.tnav .slogo{font-size:.95rem;margin-right:3rem;color:var(--cream)}
+header .slogo{font-size:.95rem;opacity:0;transition:opacity .35s}
+header.solid .slogo{opacity:1}
+footer .slogo{font-size:1.5rem;color:var(--cream)}
+.dish{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.5rem;text-align:left}
+.dish h4{grid-column:1}
+.dish .pr{grid-column:2;grid-row:1;font:400 1.02rem/1.3 var(--cap);letter-spacing:.04em;opacity:1;margin:0;color:var(--blue);align-self:start}
+.dish p{grid-column:1/-1}
+.menu-list h5{font:400 .78rem/1 var(--cap);letter-spacing:.18em;text-transform:uppercase;margin:3rem 0 1rem;color:var(--blue);text-align:center}
+.menu-list h5:first-child{margin-top:0}
+.menu-list .grp[hidden]{display:none}
+.facts3{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3.5rem;text-align:center}
+@media (min-width:760px){.facts3{grid-template-columns:repeat(4,1fr)}}
+.facts3 div{background:var(--cream);padding:1.75rem 1.25rem}
+.facts3 b{display:block;font:400 .74rem/1 var(--cap);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:.7rem}
+.facts3 span{color:var(--ink);font-weight:500;font-size:1.12rem;line-height:1.45;display:block}
+.bigtel{display:inline-block;margin-top:1.25rem;font:400 clamp(2rem,5vw,3.4rem)/1 var(--cap);letter-spacing:.04em;text-decoration:none;color:var(--blue)}
+.plate-quote{font-style:normal}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<nav class="tnav" id="tnav" aria-label="Main">
+  <a href="#top" class="slogo"><img src="img/sun.png" alt=""><span>Café Soleil</span></a>
+  <div class="items">
+    <button class="it" data-pane="d1" aria-expanded="false" aria-controls="drawer">The Café</button>
+    <button class="it" data-pane="d2" aria-expanded="false" aria-controls="drawer">Menus</button>
+    <button class="it" data-pane="d3" aria-expanded="false" aria-controls="drawer">Visit</button>
+    <a class="it" href="#gallery">Gallery</a>
+  </div>
+  <a class="cta" href="tel:+18333765345">Call ahead · (833) 376-5345</a>
+</nav>
+<div class="shade" id="shade"></div>
+<div class="drawer" id="drawer" role="region" aria-label="Submenu">
+  <div class="dpane" id="d1">
+    <div class="big"><h6>The Café</h6><ul>
+      <li style="--i:1"><a href="#cafe">Our story</a></li>
+      <li style="--i:2"><a href="#kitchen">The kitchen</a></li>
+      <li style="--i:3"><a href="#reviews">What guests say</a></li>
+      <li style="--i:4"><a href="#gallery">Gallery</a></li></ul></div>
+    <div class="small"><h6>Good to know</h6><ul>
+      <li style="--i:2"><a href="#visit">Call-ahead seating</a></li>
+      <li style="--i:3"><a href="#visit">Cash only · ATM on site</a></li>
+      <li style="--i:4"><a href="#menu">Gluten-free, vegetarian &amp; kids' menus on request</a></li></ul></div>
+    <figure class="peek"><img src="img/sign-table.jpg" alt=""></figure>
+  </div>
+  <div class="dpane" id="d2">
+    <div class="big"><h6>Menus</h6><ul>
+      <li style="--i:1"><a href="#menu" data-cat="starters">Starters &amp; salads</a></li>
+      <li style="--i:2"><a href="#menu" data-cat="american">American</a></li>
+      <li style="--i:3"><a href="#menu" data-cat="french">Français</a></li>
+      <li style="--i:4"><a href="#menu" data-cat="italian">Italiano</a></li></ul></div>
+    <div class="small"><h6>From the bar</h6><ul>
+      <li style="--i:2"><a href="#menu" data-cat="drinks">Specialty cocktails</a></li>
+      <li style="--i:3"><a href="#menu" data-cat="drinks">Beer &amp; soft drinks</a></li></ul></div>
+    <div class="small"><h6>House favorites</h6><ul>
+      <li style="--i:3"><a href="#menu" data-cat="starters">Yesterday's Clam Chowdah</a></li>
+      <li style="--i:4"><a href="#menu" data-cat="french">Tournedo of Beef</a></li>
+      <li style="--i:5"><a href="#menu" data-cat="italian">Chicken Piccata</a></li></ul></div>
+    <figure class="peek"><img src="img/food.jpg" alt=""></figure>
+  </div>
+  <div class="dpane" id="d3">
+    <div class="big"><h6>Visit</h6><ul>
+      <li style="--i:1"><a href="https://www.google.com/maps/search/?api=1&query=Cafe+Soleil+241+Main+St+Wareham+MA" target="_blank" rel="noopener">Directions</a></li>
+      <li style="--i:2"><a href="#visit">Hours</a></li>
+      <li style="--i:3"><a href="tel:+18333765345">Call ahead</a></li></ul></div>
+    <div class="small"><h6>Address</h6><p style="--i:2">241 Main Street<br>Wareham, MA 02571</p></div>
+    <div class="small"><h6>Parking</h6><p style="--i:3">On the street, or out back<br>by the water. Look for the<br>sign near TD Bank.</p></div>
+    <div class="small"><h6>Follow</h6><ul>
+      <li style="--i:4"><a href="https://www.facebook.com/profile.php?id=100054236151636" target="_blank" rel="noopener">Facebook</a></li>
+      <li style="--i:5"><a href="https://www.tripadvisor.com/Restaurant_Review-g41884-d3188359-Reviews-Cafe_Soleil-Wareham_Massachusetts.html" target="_blank" rel="noopener">Tripadvisor</a></li></ul></div>
+  </div>
+</div>
+
+<header id="hdr">
+  <button class="burger menu-toggle" aria-expanded="false" aria-controls="nav-list"><i><span></span></i><span class="t">Menu</span></button>
+  <a href="#top" class="slogo" aria-label="Café Soleil, home"><img src="img/sun.png" alt=""><span>Café Soleil</span></a>
+  <a href="tel:+18333765345" class="tel-ic" aria-label="Call (833) 376-5345"><span class="t">(833) 376-5345</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+</header>
+
+<div id="nav-list" role="dialog" aria-label="Menu">
+  <button class="close" onclick="document.getElementById('nav-list').classList.remove('open')">Close</button>
+  <a href="#cafe">The Café</a><a href="#menu">Menus</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+  <p class="meta">241 Main Street · Wareham, MA<br>(833) 376-5345</p>
+</div>
+
+<main id="content">
+
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1 class="slogo"><img src="img/sun.png" alt=""><span>Café Soleil</span></h1>
+    <p class="tagline">Hometown feel, fine dining setting.</p>
+    <p class="place">Wareham, MA · Swan River views</p>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section class="pad center" id="cafe">
+  <div class="wrap">
+    <p class="kicker">The Café</p>
+    <h2 class="cap">A hidden gem on Main Street.<br>Across from the river.</h2>
+    <div class="prose">
+      <p>Café Soleil opened on Main Street in 2011, the first restaurant of <b>Leanne and Robert Hunt</b>. The idea was simple: an affordable American café with a French bistro feel, comfort food with a twist, and a menu shaped by the people who eat there.</p>
+      <p>It's a small room, 32 seats, beadboard walls and Leanne's own handmade decor, and it's still very much a family affair. Across the street, <b>swans drift by on the Wareham River</b>. Most guests find us by word of mouth, and many call us a hidden gem.</p>
+    </div>
+    <a href="#menu" class="link-btn">See the menus</a>
+  </div>
+</section>
+
+<section class="giant" aria-label="Café Soleil">
+  <span class="word" aria-hidden="true">SOLEIL</span>
+  <figure><img src="img/sign-table.jpg" alt="The Café Soleil sign on a table"></figure>
+</section>
+
+<section class="pad center" id="kitchen">
+  <div class="wrap">
+    <p class="kicker">The kitchen</p>
+    <h2 class="cap">Three menus, one small kitchen</h2>
+    <div class="prose"><p>New England classics, French bistro plates and Italian-American favorites, all made in-house. The clam chowder is Hell's Blazes Tavern's recipe, a nod to Leanne's years there. Gluten-free, vegetarian and children's menus are available on request.</p></div>
+    <div class="trio">
+      <article><figure><img src="img/food.jpg" alt="A plate from Café Soleil" loading="lazy"></figure><h3 class="cap">American</h3><p>Baked stuffed haddock, seafood casserole, sirloin.</p></article>
+      <article><figure><img src="img/sala.jpg" alt="Guests in the dining room" loading="lazy"></figure><h3 class="cap">Français</h3><p>Steak frites, coquille St. Jacques, tournedo of beef.</p></article>
+      <article><figure><img src="img/plate.jpg" alt="A Café Soleil charger plate" loading="lazy"></figure><h3 class="cap">Italiano</h3><p>Chicken piccata, veal marsala, shrimp scampi.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="quote pad center">
+  <div class="wrap">
+    <blockquote>“The fondest memories are made when gathered around the table.”<cite>Written on every plate</cite></blockquote>
+  </div>
+</section>
+
+<section class="pad center" id="menu">
+  <div class="wrap">
+    <p class="kicker">Menus</p>
+    <h2 class="cap">At our table</h2>
+    <div class="prose"><p>Cash only, with an ATM on site. Items marked * contain shellfish.</p></div>
+    <div class="cats" role="tablist" aria-label="Menu sections">
+      <button role="tab" aria-selected="true" data-cat="starters">Starters &amp; salads</button>
+      <button role="tab" aria-selected="false" data-cat="american">American</button>
+      <button role="tab" aria-selected="false" data-cat="french">Français</button>
+      <button role="tab" aria-selected="false" data-cat="italian">Italiano</button>
+      <button role="tab" aria-selected="false" data-cat="drinks">Drinks</button>
+    </div>
+    <div class="menu-list" id="menu-list">
+      <div class="grp" data-cat="starters">
+        <h5>Starters</h5>
+        <div class="dish"><h4>Yesterday's Clam Chowdah*</h4><span class="pr">$6.5</span><p>Hell's Blazes Tavern's cream-based New England chowder.</p></div>
+        <div class="dish"><h4>Escargots Gratiné</h4><span class="pr">$10</span><p>Sautéed in house garlic butter, topped with melted mozzarella.</p></div>
+        <div class="dish"><h4>Steamed Mussels*</h4><span class="pr">$12</span><p>In garlic butter, with a dinner roll.</p></div>
+        <div class="dish"><h4>Bang Bang Lobster Rangoon*</h4><span class="pr">$7</span><p>With a creamy sweet and spicy dipping sauce.</p></div>
+        <div class="dish"><h4>Meatball Parmesan</h4><span class="pr">$7.5</span><p>Baked with marinara and melted mozzarella.</p></div>
+        <div class="dish"><h4>Beer Battered Boneless Chicken Tenders</h4><span class="pr">$9</span><p>English style, with smoky mayonnaise.</p></div>
+        <div class="dish"><h4>Fried Mac 'n Cheese Bites</h4><span class="pr">$7.5</span><p>In seasoned crumbs, with marinara.</p></div>
+        <div class="dish"><h4>Loaded Big D's Fried Baked Mashed Potato</h4><span class="pr">$6</span><p>Potato skin stuffed with seasoned mash, fried, with cheese and bacon.</p></div>
+        <h5>From the garden</h5>
+        <div class="dish"><h4>Side Salad</h4><span class="pr">$6</span><p>Mixed greens, tomato, red onion, carrot, croutons, creamy Italian. Feta or bleu cheese dressing +$0.50.</p></div>
+        <div class="dish"><h4>Our Endearing Caesar Salad</h4><span class="pr">$6.5</span><p>Romaine in Mr. Dearing's classic Caesar dressing, parmesan, croutons.</p></div>
+        <div class="dish"><h4>Chopped Bleu Cheese Wedge</h4><span class="pr">$7.5</span><p>Iceberg, tomato, red onion, bleu cheese, bacon, bleu cheese dressing.</p></div>
+        <div class="dish"><h4>Entrée Sized Café Salad</h4><span class="pr">$8.5</span><p>Feta or bleu cheese dressing +$1.</p></div>
+        <div class="dish"><h4>Entrée Sized Caesar Salad</h4><span class="pr">$9.5</span><p>Add grilled chicken $8, shrimp* $12, salmon $15, scallops* $15, or a sirloin medallion $20.</p></div>
+      </div>
+      <div class="grp" data-cat="american" hidden>
+        <h5>American entrées</h5>
+        <div class="dish"><h4>Baked Salmon</h4><span class="pr">$21</span><p>Garlic-dill panko, lemon aioli, rice pilaf, vegetable of the day.</p></div>
+        <div class="dish"><h4>Baked Stuffed Haddock*</h4><span class="pr">$17</span><p>Shrimp and scallop stuffing, house sauce, rice pilaf, vegetable.</p></div>
+        <div class="dish"><h4>English Style Beer Battered Fish 'n Chip</h4><span class="pr">$16</span><p>Haddock fillet, French fries, house tartar sauce.</p></div>
+        <div class="dish"><h4>Baked Haddock</h4><span class="pr">$15</span><p>Seasoned cracker crumb, rice pilaf, vegetable. With Mom's House Sauce, $16.</p></div>
+        <div class="dish"><h4>Baked Seafood Casserole*</h4><span class="pr">$19</span><p>Scrod, shrimp and scallops under cracker crumb. Garry's version with Mom's House Sauce, $20.</p></div>
+        <div class="dish"><h4>Cape Cod Country Fried Cranberry Chicken</h4><span class="pr">$14</span><p>With tangy house-made cranberry sauce over rice pilaf.</p></div>
+        <div class="dish"><h4>Charbroiled Garlic Buttered Medallion of Sirloin</h4><span class="pr">$24</span><p>8 oz., house seasoning, compound garlic butter, peddler potato.</p></div>
+      </div>
+      <div class="grp" data-cat="french" hidden>
+        <h5>Entrées Français</h5>
+        <div class="dish"><h4>French Quarter Cajun Haddock à la Remoulade</h4><span class="pr">$16</span><p>Cajun panko haddock, mild remoulade, rice pilaf.</p></div>
+        <div class="dish"><h4>Steak Frites</h4><span class="pr">$22</span><p>8 oz. sirloin medallion, garlic butter, fries, béarnaise.</p></div>
+        <div class="dish"><h4>Steamed Mussels &amp; Baked Scrod Dijonnaise*</h4><span class="pr">$17.50</span><p>Over angel hair pasta, with vegetable.</p></div>
+        <div class="dish"><h4>Coquille St. Jacques*</h4><span class="pr">$22</span><p>Scallops baked in a white wine, cream, mushroom and cheese sauce.</p></div>
+        <div class="dish"><h4>Chicken Oscar*</h4><span class="pr">$19</span><p>Hand-pounded chicken, sautéed shrimp, asparagus, béarnaise.</p></div>
+        <div class="dish"><h4>Charbroiled Tournedo of Beef</h4><span class="pr">$26</span><p>8 oz. sirloin, red wine mushroom gravy, bacon, béarnaise, peddler potato.</p></div>
+      </div>
+      <div class="grp" data-cat="italian" hidden>
+        <h5>Entrées Italiano</h5>
+        <div class="dish"><h4>Michael's Italian Meatballs &amp; Pasta</h4><span class="pr">$15</span><p>Three large meatballs in marinara over angel hair.</p></div>
+        <div class="dish"><h4>Baked Haddock Piccata</h4><span class="pr">$16</span><p>Cracker crumb topping, piccata sauce, rice pilaf.</p></div>
+        <div class="dish"><h4>Shrimp Scampi*</h4><span class="pr">$19.50</span><p>Garlic, lemon and white wine butter, over angel hair.</p></div>
+        <div class="dish"><h4>Mimi's Chicken Parmesan</h4><span class="pr">$17.50</span><p>Hand-cut, pounded and breaded, marinara, mozzarella.</p></div>
+        <div class="dish"><h4>Chicken Piccata Con Cammarata</h4><span class="pr">$15.50</span><p>Lemon, white wine, butter, garlic and capers. Named for the early guest who helped perfect it.</p></div>
+        <div class="dish"><h4>Chicken Marsala</h4><span class="pr">$16</span><p>Marsala wine sauce with mushrooms.</p></div>
+        <div class="dish"><h4>Veal Marsala</h4><span class="pr">$19</span><p>The same Marsala, made with veal.</p></div>
+        <div class="dish"><h4>Veal Parmesan</h4><span class="pr">$20</span><p>Pounded, breaded veal, marinara, mozzarella, angel hair.</p></div>
+      </div>
+      <div class="grp" data-cat="drinks" hidden>
+        <h5>Specialty drinks</h5>
+        <div class="dish"><h4>Espresso Martini</h4><span class="pr">$12</span><p>Fresh espresso, Oysterville vodka, Kahlua, simple syrup.</p></div>
+        <div class="dish"><h4>Cappuccino Martini</h4><span class="pr">$13</span><p>Our espresso martini with Baileys.</p></div>
+        <div class="dish"><h4>French Martini</h4><span class="pr">$12</span><p>Stoli Raz, Chambord, raspberry purée, pineapple.</p></div>
+        <div class="dish"><h4>Cha Cha Muddy Martini</h4><span class="pr">$13</span><p>Oysterville vodka, RumChata, Kahlua, whipped cream, cinnamon.</p></div>
+        <div class="dish"><h4>Cucumber Gimlet</h4><span class="pr">$11</span><p>Cucumber vodka, lime, cucumber-lavender syrup.</p></div>
+        <div class="dish"><h4>Lemon Drop Martini</h4><span class="pr">$11</span><p>Citron vodka, elderflower, lavender syrup.</p></div>
+        <div class="dish"><h4>Pomegranate Martini</h4><span class="pr">$10</span><p>Citron vodka, triple sec, pomegranate.</p></div>
+        <div class="dish"><h4>Mimosa Martini</h4><span class="pr">$12</span><p>Sparkling brut, vodka, triple sec, orange juice.</p></div>
+        <div class="dish"><h4>Pearl-ple Rain Hurricane</h4><span class="pr">$10</span><p>Oysterville vodka, cranberry, lemonade, blue curaçao.</p></div>
+        <div class="dish"><h4>Jaye's Barbados Breeze</h4><span class="pr">$9</span><p>Coconut rum, pineapple, blue curaçao, sour mix.</p></div>
+        <div class="dish"><h4>Cape Cod Mule</h4><span class="pr">$7</span><p>Vodka, ginger ale, cranberry, ginger syrup.</p></div>
+        <div class="dish"><h4>Fruity Five O'Clock Somewhere</h4><span class="pr">$9</span><p>Watermelon, strawberry, peach or raspberry margarita.</p></div>
+        <div class="dish"><h4>Old Fashioned Iced Tea</h4><span class="pr">$12</span><p>Bulleit bourbon, Angostura bitters, sweet iced tea.</p></div>
+        <h5>Bottled beer</h5>
+        <div class="dish"><h4>Budweiser · Bud Light · Michelob Ultra</h4><span class="pr">$5</span></div>
+        <div class="dish"><h4>Seasonal Sam · Non-alcoholic beer</h4><span class="pr">$5.50</span></div>
+        <div class="dish"><h4>Stone IPA</h4><span class="pr">$6</span><p>Also: Corona, Sam Adams Lager, Nantucket's Whale's Tale Pale Ale.</p></div>
+        <h5>Without alcohol</h5>
+        <div class="dish"><h4>Fuzzy Navel Mocktail</h4><span class="pr">$6</span><p>Peach purée, orange juice, soda water.</p></div>
+        <div class="dish"><h4>Shirley Temple · Roy Rogers</h4><span class="pr">$3.50</span></div>
+        <div class="dish"><h4>Soft drinks · Coffee · Tea</h4><span class="pr">$3</span></div>
+      </div>
+    </div>
+    <p class="menu-foot">Our wine list changes often; ask your server. Gluten-free, vegetarian and children's menus are available on request.</p>
+  </div>
+</section>
+
+<section class="pad" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker center">Gallery</p>
+    <div class="gal">
+      <figure class="tall"><img src="img/exterior.jpg" alt="The Café Soleil sign on Main Street" loading="lazy"></figure>
+      <figure><img src="img/food.jpg" alt="A plate from the kitchen" loading="lazy"></figure>
+      <figure><img src="img/plate.jpg" alt="The Café Soleil plate" loading="lazy"></figure>
+      <figure class="tall"><img src="img/sign-table.jpg" alt="The Café Soleil sign" loading="lazy"></figure>
+      <figure class="wide"><img src="img/sala-2.jpg" alt="The dining room" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="reviews pad" id="reviews" aria-roledescription="carousel" aria-label="What guests say">
+  <div class="wrap">
+    <p class="kicker" style="opacity:.7">What guests say</p>
+    <div class="rv" id="rv">
+      <span class="bar" id="rv-bar"></span>
+      <div class="ctrl">
+        <button id="rv-prev" aria-label="Previous review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button id="rv-next" aria-label="Next review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>
+        <span class="count" id="rv-count">01 / 04</span>
+      </div>
+      <div class="stage" id="rv-stage" aria-live="polite"></div>
+    </div>
+    <p class="rv-src">Excerpts from public reviews on Yelp, Google and Restaurantji.</p>
+  </div>
+</section>
+
+<section class="reservas pad center" id="visit">
+  <div class="wrap">
+    <p class="kicker">Visit</p>
+    <h2 class="cap">Call ahead for a table</h2>
+    <div class="prose"><p>We don't take online bookings. Call during opening hours and we'll put your name down, so your table is ready when you arrive.</p></div>
+    <a class="bigtel" href="tel:+18333765345">(833) 376-5345</a>
+    <div class="facts3">
+      <div><b>Hours</b><span>Wednesday to Saturday<br>4:30 – 8:30 pm</span></div>
+      <div><b>Closed</b><span>Sunday, Monday<br>and Tuesday</span></div>
+      <div><b>Payment</b><span>Cash only<br>ATM on site</span></div>
+      <div><b>Parking</b><span>On the street, or out<br>back by the water</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad center" id="find">
+  <div class="wrap">
+    <p class="kicker">Find us</p>
+    <h2 class="cap">See you soon</h2>
+    <div class="c-grid">
+      <div><h3 class="cap">Address</h3><address>241 Main Street<br>Wareham, MA 02571</address><a class="link-btn" style="margin-top:1.5rem" href="https://www.google.com/maps/search/?api=1&query=Cafe+Soleil+241+Main+St+Wareham+MA" target="_blank" rel="noopener">Directions</a></div>
+      <div><h3 class="cap">Finding us</h3><p style="color:var(--ink);font-weight:500">Look for the oval sign near TD Bank.<br>The café faces the Wareham River.</p></div>
+      <div><h3 class="cap">Contact</h3>
+        <a href="tel:+18333765345">(833) 376-5345</a>
+        <a href="https://www.facebook.com/profile.php?id=100054236151636" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.tripadvisor.com/Restaurant_Review-g41884-d3188359-Reviews-Cafe_Soleil-Wareham_Massachusetts.html" target="_blank" rel="noopener">Tripadvisor</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="slogo"><img src="img/sun.png" alt=""><span>Café Soleil</span></a>
+    <nav aria-label="Footer"><a href="#cafe">The Café</a><a href="#menu">Menus</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+    <p class="fine">241 Main Street, Wareham, MA · © <span id="y"></span> Café Soleil</p>
+    <p class="preview">Design proposal. Photos from the café's current website; menu and hours as listed there.</p>
+  </div>
+</footer>
+
+<div class="progressive-blur top-blur" aria-hidden="true">
+  <div class="layer blur-1"></div><div class="layer blur-2"></div><div class="layer blur-3"></div><div class="layer blur-4"></div>
+  <div class="layer blur-5"></div><div class="layer blur-6"></div><div class="layer blur-7"></div><div class="layer blur-8"></div>
+</div>
+<div class="progressive-blur bottom-blur" aria-hidden="true">
+  <div class="layer blur-1"></div><div class="layer blur-2"></div><div class="layer blur-3"></div><div class="layer blur-4"></div>
+  <div class="layer blur-5"></div><div class="layer blur-6"></div><div class="layer blur-7"></div><div class="layer blur-8"></div>
+</div>
+
+<nav class="dock" aria-label="Quick actions">
+  <a class="a1" href="tel:+18333765345">Call ahead</a>
+  <a class="a2" href="#menu">Menus</a>
+  <a class="a3" href="https://www.google.com/maps/search/?api=1&query=Cafe+Soleil+241+Main+St+Wareham+MA" target="_blank" rel="noopener" aria-label="Directions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+</nav>
+
+<script>
+(()=>{
+  const t=document.querySelector('.menu-toggle'),l=document.getElementById('nav-list');
+  t.addEventListener('click',()=>{const o=l.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+  l.addEventListener('click',e=>{if(e.target.tagName==='A')l.classList.remove('open')});
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const hdr=document.getElementById('hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.7);addEventListener('scroll',onS,{passive:true});onS();
+  document.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.cats button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    document.querySelectorAll('#menu-list .grp').forEach(g=>g.hidden=g.dataset.cat!==b.dataset.cat);
+  }));
+})();
+</script>
+<script>
+(()=>{
+  const nav=document.getElementById('tnav'),dr=document.getElementById('drawer'),sh=document.getElementById('shade');
+  let cur=null,t;
+  const items=nav.querySelectorAll('.it[data-pane]');
+  const open=btn=>{
+    clearTimeout(t);
+    if(cur===btn&&dr.classList.contains('open'))return;
+    const p=document.getElementById(btn.dataset.pane);
+    dr.querySelectorAll('.dpane').forEach(x=>x.classList.remove('on'));
+    p.style.setProperty('--dx',items[0].getBoundingClientRect().left+'px');
+    void p.offsetWidth; p.classList.add('on');
+    dr.style.height=(p.offsetTop+p.offsetHeight)+'px';
+    dr.classList.add('open');sh.classList.add('on');nav.classList.add('drawer-open');
+    items.forEach(b=>b.setAttribute('aria-expanded',b===btn));cur=btn;
+  };
+  const close=(now)=>{clearTimeout(t);t=setTimeout(()=>{dr.style.height='0px';dr.classList.remove('open');sh.classList.remove('on');nav.classList.remove('drawer-open');items.forEach(b=>b.setAttribute('aria-expanded',false));cur=null},now?0:160)};
+  items.forEach(b=>{b.addEventListener('mouseenter',()=>open(b));b.addEventListener('click',()=>cur===b?close(true):open(b));b.addEventListener('focus',()=>open(b))});
+  nav.querySelectorAll('.tlogo,.cta,.it:not([data-pane])').forEach(a=>a.addEventListener('mouseenter',()=>close()));
+  nav.addEventListener('mouseleave',()=>close());dr.addEventListener('mouseenter',()=>clearTimeout(t));dr.addEventListener('mouseleave',()=>close());
+  sh.addEventListener('click',()=>close(true));
+  dr.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;close(true);if(a.dataset.cat){document.querySelector('.cats [data-cat="'+a.dataset.cat+'"]')?.click()}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const c=cur;close(true);c.focus()}});
+  const onS=()=>nav.classList.toggle('solid',scrollY>80);addEventListener('scroll',onS,{passive:true});onS();
+})();
+</script>
+<script>
+(()=>{
+  const R=[
+    {q:'Best restaurant in the Wareham area. Food is great and prices even better! Sometimes hard to get in, but worth it once seated.',w:'Jeannie N.',s:'Yelp'},
+    {q:'My all time favorite when in Wareham. Love the staff, and the veal is the best I have ever had.',w:'Jim McCloskey',s:'Google'},
+    {q:'Cafe Soleil is a hidden gem. The food was excellent! The chicken parmigiana was delicious and the portion size was great.',w:'Guest review',s:'Google'},
+    {q:'We had great cocktails, salads and entrees, plus desserts! The service and food was excellent. Ambiance delightful!',w:'Guest review',s:'Restaurantji'}
+  ];
+  const st=document.getElementById('rv-stage'),bar=document.getElementById('rv-bar'),cnt=document.getElementById('rv-count');
+  if(!st)return;
+  const DUR=7000,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,timer,busy=false,visible=true;
+  const build=r=>{
+    const el=document.createElement('div');
+    el.innerHTML=`<q></q><div class="who"><span class="av" aria-hidden="true">${r.w.split(" ").map(x=>x[0]).join("").slice(0,2)}</span><span><b>${r.w}</b><small>${r.s}</small></span></div>`;
+    const q=el.querySelector('q');
+    q.innerHTML=r.q.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+    st.appendChild(el);
+    // agrupar palavras por linha
+    const lines=[];let top=null;
+    q.querySelectorAll('.w').forEach(w=>{const t=w.offsetTop;if(t!==top){lines.push([]);top=t}lines[lines.length-1].push(w.textContent)});
+    q.innerHTML=lines.map((l,k)=>`<span class="ln"><span style="--l:${k}">${(k===0?'“':'')+l.join(' ')+(k===lines.length-1?'”':'')}</span></span>`).join('');
+    return el;
+  };
+  const go=n=>{
+    if(busy)return;busy=true;
+    const old=st.firstElementChild;
+    if(old){old.classList.remove('in');old.classList.add('out')}
+    setTimeout(()=>{
+      old&&old.remove();
+      i=(n+R.length)%R.length;
+      const el=build(R[i]);cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(R.length).padStart(2,'0');
+      void el.offsetWidth;requestAnimationFrame(()=>el.classList.add('in'));
+      bar.classList.remove('run');void bar.offsetWidth;if(!reduce&&visible)bar.classList.add('run');
+      clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(i+1),DUR);
+      busy=false;
+    },old?(reduce?0:520):0);
+  };
+  bar.style.setProperty('--dur',DUR+'ms');
+  document.getElementById('rv-next').onclick=()=>go(i+1);
+  document.getElementById('rv-prev').onclick=()=>go(i-1);
+  // pausa quando o rato está em cima ou a secção não está visível
+  const rv=document.getElementById('rv');
+  const pause=()=>{clearTimeout(timer);bar.style.animationPlayState='paused'};
+  const resume=()=>{if(reduce)return;bar.style.animationPlayState='running';const left=DUR*(1-bar.offsetWidth/rv.offsetWidth);clearTimeout(timer);timer=setTimeout(()=>go(i+1),Math.max(300,left))};
+  rv.addEventListener('mouseenter',pause);rv.addEventListener('mouseleave',resume);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;visible?resume():pause()}).observe(rv);
+  go(0);
+})();
+</script>
+</body></html>
